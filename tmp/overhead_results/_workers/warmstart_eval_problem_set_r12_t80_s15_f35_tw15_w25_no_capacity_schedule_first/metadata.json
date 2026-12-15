@@ -1,0 +1,27 @@
+{
+  "version": "schedule-replay-v2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.17 (main, Oct  1 2026, 20:09:52) [Clang 20.1.8 ]",
+  "executable": ".venv/bin/python",
+  "gurobi": [
+    13,
+    0,
+    3
+  ],
+  "arguments": {
+    "input": [
+      "/workspace/project/evaluation_results/warmstart_eval_problem_set_r12_t80_s15_f35_tw15_w25_no_capacity_schedule_first.csv"
+    ],
+    "output_dir": "/workspace/project/tmp/overhead_results/_workers/warmstart_eval_problem_set_r12_t80_s15_f35_tw15_w25_no_capacity_schedule_first",
+    "workers": 1,
+    "configurations": "ws,ms,primal,primal_accept,primal_feasible",
+    "include_legacy": false,
+    "include_640": false,
+    "direct_observation": false,
+    "limit": null,
+    "seeds": null,
+    "problems": null
+  },
+  "units": "seconds",
+  "scope": "Feasibility simulation (including scorer reset/observation), filtering, and warm-start setting. Initial environment loading, inference, MILP construction, search, post-solve extraction, imports and checkpoint loading excluded. Starts are applied using the original function to a real variable-only Gurobi model. Baseline zero is assigned by convention. Each selected CSV row is measured separately; By default the schedule-independent initial-state get_observation() is measured once per problem and added as its own component to every row; the real state reset and schedule-dependent simulation/filtering/setting are measured per row. --direct-observation instead times graph generation inside every row. Resume reuses only identical source rows, never different seeds or schedules. For trained neural_diving rows, NeuralDivingEvaluation.evaluate already records model construction, inference and variable fixing in Model Run Time. Replay measures its subsequent empty-schedule scoring/filtering/solver-setup phase; those previously recorded operations are not charged again. Prefix dives excluded."
+}

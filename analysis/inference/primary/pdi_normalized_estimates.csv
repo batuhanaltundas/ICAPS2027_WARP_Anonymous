@@ -1,0 +1,62 @@
+"Environment","Method","TimeCell","Estimate","SE"
+"r6_t20","Gurobi Empty w/o Heuristics","r6_t20::Gurobi Empty w/o Heuristics",0.57378814254641,0.030202391792183
+"r6_t20","Gurobi Empty w/ Heuristics","r6_t20::Gurobi Empty w/ Heuristics",0.271222380408068,0.030202391792183
+"r6_t20","Improved EDF","r6_t20::Improved EDF",0.370879933570604,0.030202391792183
+"r6_t20","CP-SAT","r6_t20::CP-SAT",0.201783090844848,0.0302023917921829
+"r6_t20","Neural Diving (33% Greedy)","r6_t20::Neural Diving (33% Greedy)",3.91509231879763,0.0302023917921852
+"r6_t20","Neural Diving (67% Greedy)","r6_t20::Neural Diving (67% Greedy)",4.18153092315352,0.0302023917921852
+"r6_t20","GNN (Makespan)","r6_t20::GNN (Makespan)",0.50080387460052,0.0896999222519547
+"r6_t20","GNN (Primal Integral Accept)","r6_t20::GNN (Primal Integral Accept)",0.561222147510019,0.0896999222519548
+"r6_t20","GNN (Warmstart)","r6_t20::GNN (Warmstart)",0.501891109835146,0.0896999222519548
+"r6_t40","Gurobi Empty w/o Heuristics","r6_t40::Gurobi Empty w/o Heuristics",1.51398570517314,0.030202391792183
+"r6_t40","Gurobi Empty w/ Heuristics","r6_t40::Gurobi Empty w/ Heuristics",1.27714636793506,0.030202391792183
+"r6_t40","Improved EDF","r6_t40::Improved EDF",1.35653004079706,0.030202391792183
+"r6_t40","CP-SAT","r6_t40::CP-SAT",0.687696809434192,0.0302023917921829
+"r6_t40","Neural Diving (33% Greedy)","r6_t40::Neural Diving (33% Greedy)",4.0560999938468,0.0302023917921852
+"r6_t40","Neural Diving (67% Greedy)","r6_t40::Neural Diving (67% Greedy)",4.42219811186263,0.0302023917921852
+"r6_t40","GNN (Makespan)","r6_t40::GNN (Makespan)",0.956562776843832,0.0896999222519547
+"r6_t40","GNN (Primal Integral Accept)","r6_t40::GNN (Primal Integral Accept)",1.04804826410895,0.0896999222519548
+"r6_t40","GNN (Warmstart)","r6_t40::GNN (Warmstart)",0.954443906798313,0.0896999222519548
+"r12_t80","Gurobi Empty w/o Heuristics","r12_t80::Gurobi Empty w/o Heuristics",3.9113426396956,0.0302023917921828
+"r12_t80","Gurobi Empty w/ Heuristics","r12_t80::Gurobi Empty w/ Heuristics",3.21512413689552,0.0302023917921828
+"r12_t80","Improved EDF","r12_t80::Improved EDF",3.9080993198769,0.0302023917921828
+"r12_t80","CP-SAT","r12_t80::CP-SAT",2.57035892845102,0.0302023917921843
+"r12_t80","Neural Diving (33% Greedy)","r12_t80::Neural Diving (33% Greedy)",4.40463367770768,0.0302023917921851
+"r12_t80","Neural Diving (67% Greedy)","r12_t80::Neural Diving (67% Greedy)",4.57641789866339,0.030202391792185
+"r12_t80","GNN (Makespan)","r12_t80::GNN (Makespan)",2.97605144907962,0.0896999222519271
+"r12_t80","GNN (Primal Integral Accept)","r12_t80::GNN (Primal Integral Accept)",2.97814328878741,0.089699922251927
+"r12_t80","GNN (Warmstart)","r12_t80::GNN (Warmstart)",2.84902332953475,0.089699922251927
+"r24_t160","Gurobi Empty w/o Heuristics","r24_t160::Gurobi Empty w/o Heuristics",3.75268025500718,0.030202391792183
+"r24_t160","Gurobi Empty w/ Heuristics","r24_t160::Gurobi Empty w/ Heuristics",3.0405452671997,0.030202391792183
+"r24_t160","Improved EDF","r24_t160::Improved EDF",3.66436418939123,0.030202391792183
+"r24_t160","CP-SAT","r24_t160::CP-SAT",1.69265606234492,0.0302023917921829
+"r24_t160","Neural Diving (33% Greedy)","r24_t160::Neural Diving (33% Greedy)",4.55514139318752,0.0302023917921852
+"r24_t160","Neural Diving (67% Greedy)","r24_t160::Neural Diving (67% Greedy)",4.61512051684174,0.0302023917921852
+"r24_t160","GNN (Makespan)","r24_t160::GNN (Makespan)",2.86240624687481,0.0896999222519547
+"r24_t160","GNN (Primal Integral Accept)","r24_t160::GNN (Primal Integral Accept)",2.89807571500861,0.0896999222519547
+"r24_t160","GNN (Warmstart)","r24_t160::GNN (Warmstart)",2.68119050725336,0.0896999222519548
+"r48_t160","Gurobi Empty w/o Heuristics","r48_t160::Gurobi Empty w/o Heuristics",4.18758457447681,0.030202391792183
+"r48_t160","Gurobi Empty w/ Heuristics","r48_t160::Gurobi Empty w/ Heuristics",3.30039259072303,0.030202391792183
+"r48_t160","Improved EDF","r48_t160::Improved EDF",4.18145389734459,0.030202391792183
+"r48_t160","CP-SAT","r48_t160::CP-SAT",3.11977223977224,0.0302023917921829
+"r48_t160","Neural Diving (33% Greedy)","r48_t160::Neural Diving (33% Greedy)",4.6083657523185,0.0302023917921852
+"r48_t160","Neural Diving (67% Greedy)","r48_t160::Neural Diving (67% Greedy)",4.61512051684173,0.0302023917921852
+"r48_t160","GNN (Makespan)","r48_t160::GNN (Makespan)",3.11592087698653,0.0896999222519547
+"r48_t160","GNN (Primal Integral Accept)","r48_t160::GNN (Primal Integral Accept)",3.2518821693766,0.0896999222519547
+"r48_t160","GNN (Warmstart)","r48_t160::GNN (Warmstart)",2.86028651184132,0.0896999222519548
+"r48_t320","Gurobi Empty w/o Heuristics","r48_t320::Gurobi Empty w/o Heuristics",4.58641457408284,0.030202391792183
+"r48_t320","Gurobi Empty w/ Heuristics","r48_t320::Gurobi Empty w/ Heuristics",4.17665597037221,0.030202391792183
+"r48_t320","Improved EDF","r48_t320::Improved EDF",4.30604000131734,0.030202391792183
+"r48_t320","CP-SAT","r48_t320::CP-SAT",3.52270935550983,0.0302023917921829
+"r48_t320","Neural Diving (33% Greedy)","r48_t320::Neural Diving (33% Greedy)",4.61055668285594,0.0302023917921852
+"r48_t320","Neural Diving (67% Greedy)","r48_t320::Neural Diving (67% Greedy)",4.61512051684135,0.0302023917921852
+"r48_t320","GNN (Makespan)","r48_t320::GNN (Makespan)",3.67182440351087,0.0896999222519548
+"r48_t320","GNN (Primal Integral Accept)","r48_t320::GNN (Primal Integral Accept)",3.75403262752402,0.0896999222519548
+"r48_t320","GNN (Warmstart)","r48_t320::GNN (Warmstart)",3.45655555147875,0.0896999222519548
+"r96_t640","Gurobi Empty w/o Heuristics","r96_t640::Gurobi Empty w/o Heuristics",4.67372605086944,0.0995588550972164
+"r96_t640","Gurobi Empty w/ Heuristics","r96_t640::Gurobi Empty w/ Heuristics",4.63401291144878,0.0830228880801677
+"r96_t640","Improved EDF","r96_t640::Improved EDF",4.67372605086944,0.0995588550972163
+"r96_t640","CP-SAT","r96_t640::CP-SAT",3.26585506414047,0.078536647093091
+"r96_t640","GNN (Makespan)","r96_t640::GNN (Makespan)",4.16013969280377,0.128652381581995
+"r96_t640","GNN (Primal Integral Accept)","r96_t640::GNN (Primal Integral Accept)",4.04336198477999,0.128652381581995
+"r96_t640","GNN (Warmstart)","r96_t640::GNN (Warmstart)",3.88844353319468,0.115422080640461

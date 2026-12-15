@@ -1,0 +1,2 @@
+Valid,OuterConverged,OuterConvergenceCode,OuterFunctionEvaluations,InnerIterations,IterationsPerEvaluation,FinalIterations,MaxAbsPenalizedScore,PositiveCellCovariance,Rows,Events,RandomEffectVariance,Warnings
+TRUE,TRUE,0,24,202,8,10,9.05025030995105e-05,TRUE,13672,9331,ProblemGurobiSeed.Intercept 3.91147e-05 | Problem.Intercept 0.302088 | Gurobi_Seed.Intercept 1.42683e-05 | GNN_Seed.is_gnn 0.0391155 | Diving_Seed.is_diving 0.0520094 | TimeCell.Intercept 9,

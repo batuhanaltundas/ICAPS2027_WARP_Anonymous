@@ -1,0 +1,99 @@
+% Requires \usepackage{booktabs,graphicx,xcolor,colortbl}
+\begin{table*}[t]
+\centering\small
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\methodcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+\newcommand{\resultcell}[3]{\begin{tabular}[t]{@{}r@{}}#1\textsuperscript{#3}\\(#2)\end{tabular}}
+\newcommand{\heatcell}[4]{\resultcell{#2}{#3}{#4}\cellcolor[HTML]{#1}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{6}{rr}@{}}
+\toprule
+Method & \multicolumn{2}{c}{$6\mathrm{A}\times20\mathrm{T}$} & \multicolumn{2}{c}{$6\mathrm{A}\times40\mathrm{T}$} & \multicolumn{2}{c}{$12\mathrm{A}\times80\mathrm{T}$} & \multicolumn{2}{c}{$24\mathrm{A}\times160\mathrm{T}$} & \multicolumn{2}{c}{$48\mathrm{A}\times160\mathrm{T}$} & \multicolumn{2}{c}{$48\mathrm{A}\times320\mathrm{T}$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+ & NPI (\%) & NPDI (\%) & NPI (\%) & NPDI (\%) & NPI (\%) & NPDI (\%) & NPI (\%) & NPDI (\%) & NPI (\%) & NPDI (\%) & NPI (\%) & NPDI (\%)\\
+\midrule
+\methodcell{GRB}
+& \heatcell{BFE3CF}{0.15}{0.04}{a} & \heatcell{BFE3CF}{\textit{0.31}}{0.08}{ab}
+& \heatcell{C1E3CF}{1.40}{0.51}{b} & \heatcell{C2E4CF}{2.68}{0.80}{cd}
+& \heatcell{C9E5CF}{11.57}{3.70}{c} & \heatcell{D2E7CE}{24.56}{6.27}{b}
+& \heatcell{C8E5CF}{10.16}{4.72}{c} & \heatcell{D5E8CE}{20.99}{7.51}{c}
+& \heatcell{C4E4CF}{\textit{11.86}}{2.54}{d} & \heatcell{C7E5CF}{26.48}{4.76}{ce}
+& \heatcell{EAEDCD}{47.76}{33.14}{cd} & \heatcell{FFF2CC}{70.17}{26.76}{c}\\
+\midrule[0.25pt]
+\methodcell{GRB/H}
+& \heatcell{C0E3CF}{0.44}{0.20}{b} & \heatcell{C0E3CF}{0.81}{0.35}{d}
+& \heatcell{C2E4CF}{1.99}{0.84}{c} & \heatcell{C3E4CF}{3.75}{1.64}{e}
+& \heatcell{E1EBCD}{28.03}{12.30}{e} & \heatcell{FBF1CC}{51.54}{17.92}{c}
+& \heatcell{DBEACE}{24.64}{12.50}{e} & \heatcell{F5F0CC}{44.89}{18.35}{d}
+& \heatcell{FFEFCB}{56.13}{35.99}{g} & \heatcell{FCE4C6}{70.22}{27.09}{f}
+& \heatcell{F6C2B7}{91.88}{19.93}{e} & \heatcell{F5BBB4}{97.46}{7.22}{e}\\
+\midrule[0.25pt]
+\methodcell{CA-EDF}
+& \heatcell{BFE3CF}{\textbf{0.12}}{0.07}{a} & \heatcell{BFE3CF}{0.47}{0.23}{bc}
+& \heatcell{C0E3CF}{0.98}{0.25}{ab} & \heatcell{C2E4CF}{2.97}{0.91}{d}
+& \heatcell{D2E7CE}{18.03}{1.31}{d} & \heatcell{F8F0CC}{49.63}{9.19}{c}
+& \heatcell{CDE6CE}{14.17}{5.34}{d} & \heatcell{EEEECD}{39.67}{12.44}{d}
+& \heatcell{DBEACE}{28.32}{14.33}{f} & \heatcell{FEEBC9}{65.34}{10.93}{f}
+& \heatcell{D6E8CE}{35.59}{19.77}{c} & \heatcell{FDEAC8}{74.05}{11.58}{d}\\
+\midrule[0.25pt]
+\methodcell{CP-SAT}
+& \heatcell{BFE3CF}{\textit{0.15}}{0.11}{a} & \heatcell{BFE3CF}{\textbf{0.23}}{0.18}{a}
+& \heatcell{BFE3CF}{0.70}{0.10}{a} & \heatcell{BFE3CF}{\textbf{0.99}}{0.11}{a}
+& \heatcell{C6E5CF}{9.44}{0.73}{c} & \heatcell{BFE3CF}{\textbf{12.11}}{1.00}{a}
+& \heatcell{BFE3CF}{\textbf{3.53}}{6.23}{ab} & \heatcell{BFE3CF}{\textbf{4.66}}{3.27}{a}
+& \heatcell{CCE6CE}{17.38}{2.93}{e} & \heatcell{BFE3CF}{\textbf{21.77}}{2.69}{abd}
+& \heatcell{FEEDCA}{63.72}{42.49}{d} & \heatcell{BFE3CF}{\textbf{39.86}}{20.49}{ab}\\
+\midrule[0.25pt]
+\methodcell{Neural Diving\\(Single-Dive), 33\%}
+& \heatcell{DEEACE}{10.47}{24.78}{c} & \heatcell{FAD5C0}{50.57}{14.28}{e}
+& \heatcell{E6ECCD}{22.79}{38.32}{d} & \heatcell{FBDBC2}{59.38}{20.27}{f}
+& \heatcell{FCE0C4}{62.38}{41.57}{f} & \heatcell{F8CABB}{83.03}{18.82}{d}
+& \heatcell{F6C1B7}{90.96}{27.23}{f} & \heatcell{F5BCB4}{95.47}{13.73}{e}
+& \heatcell{F4B7B3}{98.97}{9.33}{h} & \heatcell{F4B7B2}{99.48}{4.75}{g}
+& \heatcell{F4B7B2}{99.28}{8.00}{e} & \heatcell{F4B7B2}{99.65}{3.92}{e}\\
+\midrule[0.25pt]
+\methodcell{Neural Diving\\(Single-Dive), 67\%}
+& \heatcell{F4B6B2}{42.82}{43.30}{d} & \heatcell{F4B6B2}{68.38}{24.08}{f}
+& \heatcell{F4B6B2}{72.85}{41.77}{e} & \heatcell{F4B6B2}{85.68}{22.05}{g}
+& \heatcell{F4B6B2}{93.60}{22.36}{g} & \heatcell{F4B6B2}{96.94}{10.71}{e}
+& \heatcell{F4B6B2}{100.00}{0.00}{g} & \heatcell{F4B6B2}{100.00}{0.00}{e}
+& \heatcell{F4B6B2}{100.00}{0.00}{h} & \heatcell{F4B6B2}{100.00}{0.00}{g}
+& \heatcell{F4B6B2}{100.00}{0.00}{e} & \heatcell{F4B6B2}{100.00}{0.00}{e}\\
+\midrule[0.25pt]
+\methodcell{MS}
+& \heatcell{BFE3CF}{0.27}{0.08}{ab} & \heatcell{C0E3CF}{0.66}{0.17}{bcd}
+& \heatcell{BFE3CF}{\textit{0.50}}{0.37}{ab} & \heatcell{C0E3CF}{1.71}{0.83}{ab}
+& \heatcell{C2E4CF}{6.54}{7.90}{ab} & \heatcell{CEE7CE}{22.21}{13.85}{b}
+& \heatcell{C7E5CF}{9.20}{13.69}{b} & \heatcell{D8E9CE}{23.42}{19.70}{c}
+& \heatcell{C7E5CF}{13.95}{26.78}{b} & \heatcell{CDE6CE}{30.22}{27.01}{bc}
+& \heatcell{D5E8CE}{34.73}{43.34}{b} & \heatcell{DCEACE}{53.29}{35.77}{b}\\
+\midrule[0.25pt]
+\methodcell{PI}
+& \heatcell{C0E3CF}{0.31}{0.13}{ab} & \heatcell{C0E3CF}{0.77}{0.24}{cd}
+& \heatcell{BFE3CF}{0.55}{0.55}{ab} & \heatcell{C0E3CF}{1.98}{1.08}{bc}
+& \heatcell{C1E3CF}{\textit{5.95}}{6.08}{b} & \heatcell{CDE6CE}{21.40}{11.73}{b}
+& \heatcell{C5E4CF}{7.89}{11.82}{b} & \heatcell{D6E9CE}{22.15}{16.53}{c}
+& \heatcell{C6E5CF}{13.13}{22.78}{c} & \heatcell{CFE7CE}{31.68}{23.25}{de}
+& \heatcell{C9E5CF}{\textit{27.35}}{33.93}{b} & \heatcell{DBEACE}{52.98}{31.80}{b}\\
+\midrule[0.25pt]
+\methodcell{WARP}
+& \heatcell{BFE3CF}{0.27}{0.08}{ab} & \heatcell{C0E3CF}{0.66}{0.20}{bcd}
+& \heatcell{BFE3CF}{\textbf{0.49}}{0.37}{ab} & \heatcell{C0E3CF}{\textit{1.70}}{0.83}{ab}
+& \heatcell{BFE3CF}{\textbf{4.74}}{5.94}{a} & \heatcell{CAE5CF}{\textit{19.07}}{11.77}{a}
+& \heatcell{C3E4CF}{\textit{6.17}}{10.94}{a} & \heatcell{D2E8CE}{\textit{19.07}}{17.31}{b}
+& \heatcell{BFE3CF}{\textbf{8.20}}{20.78}{a} & \heatcell{C0E3CF}{\textit{22.15}}{21.69}{a}
+& \heatcell{BFE3CF}{\textbf{21.15}}{34.97}{a} & \heatcell{C4E4CF}{\textit{42.35}}{31.35}{a}\\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+{\scriptsize Color within each metric and scale: 
+\colorbox[HTML]{F4B6B2}{worst mean}\quad
+\colorbox[HTML]{FFF2CC}{midpoint}\quad
+\colorbox[HTML]{BFE3CF}{best mean}}
+\endgroup
+\caption{Heat-map version of the normalized primal integral (NPI) and normalized primal--dual integral (NPDI) at all scales through 320 tasks; A denotes agents and T denotes tasks. Entries are percentage means with sample SDs in parentheses. Each method/scale cell summarizes 250 individual evaluations. Both integrals include schedule generation and measured overhead and are normalized by the full scale budget: 30~s for 20--80 tasks, 600~s for 160 tasks, and 3,600~s for 320 tasks. NPI averages the relative incumbent--optimum gap with the current incumbent as denominator. Runs without a feasible incumbent receive 100\% NPI. NPDI divides the integrated primal--dual gap by the budget and initial upper reference. Lower values are better for both metrics. Background color is linearly normalized separately within each metric and scale, from red for the worst observed mean through pale yellow to green for the best. Colors indicate relative observed performance within a column, not statistical significance. Ranks use unrounded observed means: the best is bold and the second-best distinct mean is italic; ties share formatting. Within each metric and scale, disjoint superscripts denote a significant Tukey-adjusted contrast ($p<0.05$) from the existing Gaussian mixed model of log1p normalized integrals. Shared letters indicate no detected difference. GRB and GRB/H denote Gurobi with and without heuristics, respectively.}
+\label{tab:npi-npdi-all-scales-heatmap}
+\end{table*}

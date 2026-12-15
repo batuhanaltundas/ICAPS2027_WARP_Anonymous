@@ -1,0 +1,100 @@
+
+% Requires \usepackage{booktabs,graphicx,xcolor,colortbl}
+\begin{table*}[t]
+\centering\small
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\methodcell}[1]{\begin{tabular}[t]{@{}l@{}}#1\end{tabular}}
+\newcommand{\resultcell}[3]{\begin{tabular}[t]{@{}r@{}}#1\textsuperscript{#3}\\(#2)\end{tabular}}
+\newcommand{\heatcell}[4]{\resultcell{#2}{#3}{#4}\cellcolor[HTML]{#1}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l*{6}{rr}@{}}
+\toprule
+Method & \multicolumn{2}{c}{$6\mathrm{A}\times20\mathrm{T}$} & \multicolumn{2}{c}{$6\mathrm{A}\times40\mathrm{T}$} & \multicolumn{2}{c}{$12\mathrm{A}\times80\mathrm{T}$} & \multicolumn{2}{c}{$24\mathrm{A}\times160\mathrm{T}$} & \multicolumn{2}{c}{$48\mathrm{A}\times160\mathrm{T}$} & \multicolumn{2}{c}{$48\mathrm{A}\times320\mathrm{T}$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+ & TTO (s) & OA (\%) & TTO (s) & OA (\%) & TTO (s) & OA (\%) & TTO (s) & OA (\%) & TTO (s) & OA (\%) & TTO (s) & OA (\%)\\
+\midrule
+\methodcell{GRB}
+& \heatcell{BFE3CF}{\textit{0.12}}{0.05}{b} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C1E4CF}{0.95}{0.20}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{E6ECCD}{12.94}{3.85}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{ab}
+& \heatcell{E4ECCD}{200.85}{57.39}{b} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{ab}
+& \heatcell{ECEECD}{302.02}{112.99}{b} & \heatcell{C1E3CF}{\textit{98.00}}{1.41}{a}
+& \heatcell{F9D2BE}{3,177.17}{647.60}{c} & \heatcell{DCEACE}{50.40}{5.90}{b}\\
+\midrule[0.25pt]
+\methodcell{GRB/H}
+& \heatcell{C0E3CF}{0.24}{0.11}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C2E4CF}{1.15}{0.56}{cd} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{F7F0CC}{16.06}{6.43}{c} & \heatcell{C8E5CF}{92.80}{2.68}{b}
+& \heatcell{FBF1CC}{304.42}{164.18}{c} & \heatcell{D8E9CE}{80.80}{2.28}{d}
+& \heatcell{FCE4C6}{423.90}{164.58}{c} & \heatcell{F5F0CC}{57.20}{2.28}{c}
+& \heatcell{F5BCB5}{3,508.43}{260.00}{e} & \heatcell{F9D1BD}{14.40}{2.61}{d}\\
+\midrule[0.25pt]
+\methodcell{CA-EDF}
+& \heatcell{C0E3CF}{0.23}{0.16}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C3E4CF}{1.22}{0.63}{d} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{FDE8C8}{19.59}{6.90}{d} & \heatcell{D3E8CE}{84.40}{1.67}{c}
+& \heatcell{FFF0CB}{331.66}{152.36}{c} & \heatcell{CEE6CE}{88.40}{2.19}{c}
+& \heatcell{F9CFBD}{504.30}{127.93}{c} & \heatcell{F9F1CC}{54.40}{3.58}{c}
+& \heatcell{FAD5BF}{3,136.09}{753.79}{d} & \heatcell{FDEAC8}{28.00}{0.00}{c}\\
+\midrule[0.25pt]
+\methodcell{CP-SAT}
+& \heatcell{BFE3CF}{\textbf{0.09}}{0.06}{a} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{BFE3CF}{\textbf{0.41}}{0.05}{a} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{BFE3CF}{\textbf{5.44}}{0.37}{a} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{ab}
+& \heatcell{BFE3CF}{\textbf{41.17}}{38.61}{a} & \heatcell{C0E3CF}{\textit{99.60}}{0.89}{b}
+& \heatcell{E0EBCD}{257.11}{71.84}{b} & \heatcell{BFE3CF}{\textbf{99.60}}{0.89}{a}
+& \heatcell{FDEAC8}{2,814.14}{1,153.67}{cd} & \heatcell{F9F1CC}{35.60}{10.04}{c}\\
+\midrule[0.25pt]
+\methodcell{Neural Diving\\(Single-Dive), 33\%}
+& \heatcell{FDEAC8}{16.21}{14.86}{e} & \heatcell{FEEAC8}{\textit{46.40}}{2.97}{b}
+& \heatcell{FBDDC3}{19.80}{13.87}{e} & \heatcell{FBDEC3}{\textit{35.20}}{9.01}{b}
+& \heatcell{F7C5B9}{26.76}{7.67}{e} & \heatcell{F7C7BA}{15.20}{6.72}{d}
+& \heatcell{F5BAB4}{580.94}{98.82}{d} & \heatcell{F5BAB4}{3.60}{5.37}{e}
+& \heatcell{F4B6B2}{598.14}{29.48}{d} & \heatcell{F4B6B2}{0.40}{0.89}{d}
+& \heatcell{F4B7B2}{3,587.94}{190.66}{f} & \heatcell{F4B7B2}{0.40}{0.89}{e}\\
+\midrule[0.25pt]
+\methodcell{Neural Diving\\(Single-Dive), 67\%}
+& \heatcell{F4B6B2}{28.33}{6.86}{f} & \heatcell{F4B6B2}{5.60}{6.84}{c}
+& \heatcell{F4B6B2}{29.07}{5.15}{f} & \heatcell{F4B6B2}{3.20}{1.10}{c}
+& \heatcell{F4B6B2}{29.81}{2.14}{f} & \heatcell{F4B6B2}{0.80}{1.10}{e}
+& \heatcell{F4B6B2}{600.00}{0.00}{d} & \heatcell{F4B6B2}{0.00}{0.00}{e}
+& \heatcell{F4B6B2}{600.00}{0.00}{d} & \heatcell{F4B6B2}{0.00}{0.00}{d}
+& \heatcell{F4B6B2}{3,600.00}{0.00}{f} & \heatcell{F4B6B2}{0.00}{0.00}{de}\\
+\midrule[0.25pt]
+\methodcell{MS}
+& \heatcell{C0E3CF}{0.23}{0.12}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C0E3CF}{0.64}{0.52}{b} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{CFE7CE}{8.49}{6.61}{b} & \heatcell{C0E3CF}{99.20}{1.79}{a}
+& \heatcell{DFEACE}{179.87}{170.36}{b} & \heatcell{CAE6CE}{91.60}{6.39}{c}
+& \heatcell{D2E7CE}{\textit{206.12}}{218.71}{b} & \heatcell{D2E7CE}{84.80}{11.45}{b}
+& \heatcell{DBEACE}{2,176.09}{1,558.10}{b} & \heatcell{DAE9CE}{\textit{51.20}}{27.99}{b}\\
+\midrule[0.25pt]
+\methodcell{PI}
+& \heatcell{C0E3CF}{0.31}{0.14}{d} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C1E3CF}{0.86}{0.54}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{CEE7CE}{8.36}{6.57}{b} & \heatcell{C1E3CF}{98.80}{1.10}{a}
+& \heatcell{DDEACE}{172.97}{159.36}{b} & \heatcell{C9E5CF}{92.00}{5.10}{c}
+& \heatcell{D3E8CE}{211.06}{200.24}{b} & \heatcell{D3E8CE}{84.40}{13.81}{b}
+& \heatcell{D8E9CE}{\textit{2,134.99}}{1,446.50}{ab} & \heatcell{BFE3CF}{\textbf{65.20}}{9.23}{a}\\
+\midrule[0.25pt]
+\methodcell{WARP}
+& \heatcell{C0E3CF}{0.22}{0.13}{c} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{C0E3CF}{\textit{0.62}}{0.51}{b} & \heatcell{BFE3CF}{\textbf{100.00}}{0.00}{a}
+& \heatcell{CAE6CE}{\textit{7.48}}{6.80}{b} & \heatcell{C0E3CF}{\textit{99.60}}{0.89}{a}
+& \heatcell{D8E9CE}{\textit{152.05}}{166.74}{b} & \heatcell{C7E5CF}{93.60}{4.34}{ac}
+& \heatcell{BFE3CF}{\textbf{138.98}}{193.01}{a} & \heatcell{CBE6CE}{90.40}{2.61}{b}
+& \heatcell{BFE3CF}{\textbf{1,779.95}}{1,559.95}{a} & \heatcell{BFE3CF}{\textbf{65.20}}{11.88}{a}\\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+{\scriptsize Color within each metric and scale: 
+\colorbox[HTML]{F4B6B2}{worst mean}\quad
+\colorbox[HTML]{FFF2CC}{midpoint}\quad
+\colorbox[HTML]{BFE3CF}{best mean}}
+\endgroup
+\caption{Time to optimum (TTO, seconds) and percentage of optima reached (OA) at all scales through 320 tasks; A denotes agents and T denotes tasks. Entries are means with sample SDs in parentheses. TTO summarizes individual evaluations; OA summarizes observed per-seed percentages. Timing includes schedule generation and measured overhead within the unchanged budget; initially optimal schedules attain at generation end. Background color is linearly normalized separately within each metric and scale, from red for the worst observed mean through pale yellow to green for the best. Lower TTO and higher OA are better. Within each column, the best mean is \textbf{bold} and the second-best distinct mean is \textit{italic}; ties share formatting. Within each metric and scale, disjoint superscripts denote a significant Tukey-adjusted contrast ($p<0.05$). TTO letters compare conditional attainment hazards from the Cox mixed model with right-censoring; OA letters compare fitted log odds from the regularized Bernoulli/logit model.}
+\label{tab:tto-all-scales-heatmap}
+\end{table*}

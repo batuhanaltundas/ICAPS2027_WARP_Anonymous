@@ -1,0 +1,425 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Parameter & Setting\\\midrule
+Continuous workspace & $100\times100$\\
+Obstacles & 0\\
+Agent speeds through 320 tasks & $1$--$14$\\
+Agent speeds at 640 tasks & $1$--$7$\\
+Agent-specific task durations & $10$--$100$\\
+Minimum waits & $10$--$100$\\
+Prerequisite tasks & 25\%\\
+Tasks with release times & 15\%\\
+Tasks with deadlines & 15\%\\
+Nominal width relative to horizon & 15--35\%\\
+Task cost at training scale & 1\\
+Agent capacity at training scale & 30--31\\
+\bottomrule
+\end{tabular*}
+\caption{Instance generation. The speed range changes at 640 tasks. Window widths precede feasibility adjustments.}
+\label{tab:domain_parameters}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Agents & Tasks & Instances & Seeds & Budget\\\midrule
+6 & 20 & 50 & 5 & 30 s\\
+6 & 40 & 50 & 5 & 30 s\\
+12 & 80 & 50 & 5 & 30 s\\
+24 & 160 & 50 & 5 & 600 s\\
+48 & 160 & 50 & 5 & 600 s\\
+48 & 320 & 50 & 5 & 3,600 s\\
+96 & 640 & 4--15 & 1 & 12 h\\
+\bottomrule
+\end{tabular*}
+\caption{Reported runs per method. Through 320 tasks, each seed covers every instance in its row. At 640 tasks, coverage varies by method and seed. At 640 tasks the main analysis uses one selected seed per method. Table~\ref{tab:transfer} also reports all five labels.}
+\label{tab:scales}
+\end{table}
+
+\begin{table}[t]
+\small\centering
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Node & Features\\\midrule
+Agent & Speed, availability, remaining capacity and assigned task count\\
+Task & Release time, deadline, assignment status, expected completion time, importance, cost and prerequisite count\\
+Assignment & Duration for this agent and task\\
+State & Fraction assigned and current makespan\\
+\midrule
+Relation & Features\\\midrule
+Task to task & Travel distance\\
+Agent to assignment & Travel time and cost\\
+Between assignments & Travel time and cost for one agent\\
+Precedence & Minimum wait\\
+Membership, state, self & Constant feature\\
+\bottomrule
+\end{tabularx}
+\caption{Inputs to the scheduling networks. Reverse relations reuse the features of their forward counterparts.}
+\label{tab:features}
+\end{table}
+
+\begin{table}[t]
+\small\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Parameter & Value\\\midrule
+Layers per network & 4\\
+Attention heads per layer & 1\\
+Hidden dimension & 16\\
+Updates per seed & 2,000\\
+Exploratory proposals per update & 32\\
+Allocation sampling probability & 0.25\\
+Ordering sampling probability & 0.20\\
+Optimizer & Adam\\
+Learning rate and weight decay & $10^{-3}$ each\\
+Optimizer stability constant & $10^{-8}$\\
+Gradient norm limit & 1\\
+Entropy coefficient & 0.01\\
+Discount factor & 1\\
+Training solver budget per call & 10 s\\
+Checkpoint interval in updates & 250\\
+Evaluation checkpoint & 2,000\\
+Seed labels & 10--14\\
+\bottomrule
+\end{tabular*}
+\caption{Shared scheduling-policy settings. Each training run uses the same 200 six-agent, 20-task instances.}
+\label{tab:training_parameters}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Parameter & GRB & GRB/H & Guided\\\midrule
+\texttt{Threads} & 1 & 1 & 1\\
+\texttt{Heuristics} & Default & 0 & 0\\
+\texttt{RINS} & Default & 0 & 0\\
+\texttt{PumpPasses} & Default & 0 & 0\\
+\texttt{NodefileStart} (GB) & 0.5 & 0.5 & 0.5\\
+\bottomrule
+\end{tabular*}
+\caption{Gurobi settings. The empty-start configurations retain native heuristics (GRB) or disable them (GRB/H). Guided runs use external starts or variable fixings.}
+\label{tab:solver_parameters}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Method & Complete (\%) & Tasks retained (\%)\\\midrule
+WARP & 0.00\textsuperscript{a} (0.00) & 69.90\textsuperscript{a} (39.14)\\
+MS & 0.00\textsuperscript{a} (0.00) & 62.01\textsuperscript{a} (49.39)\\
+PI & 0.00\textsuperscript{a} (0.00) & 37.62\textsuperscript{a} (39.27)\\
+CA-EDF & 0.00\textsuperscript{a} (0.00) & 74.46\textsuperscript{a} (0.85)\\
+\bottomrule
+\end{tabular*}
+\caption{Proposals at 96 agents and 640 tasks across all five labels. Entries give means and sample standard deviations across five seed summaries with actual observed denominators (4--15 instances per label). Disjoint letters indicate an adjusted difference within a column at 0.05.}
+\label{tab:cover640}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Label & WARP & MS & PI & CP-SAT\\\midrule
+\multicolumn{5}{@{}l}{\textbf{Mean capped elapsed proof time at 320 tasks (s)}}\\
+10 & 2,149 & 2,136 & 2,388 & 2,973\\
+11 & \textbf{1,805} & \textbf{2,018} & 2,078 & 3,036\\
+12 & 2,137 & 2,344 & 3,117 & 2,912\\
+13 & 2,307 & 3,531 & 3,260 & \textbf{2,442}\\
+14 & 2,691 & 2,532 & \textbf{1,853} & 2,715\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Targets attained / evaluated at 640 tasks}}\\
+10 & 1/4 & 1/4 & 2/4 & 4/4\\
+11 & \textbf{11/15} & \textbf{1/4} & 2/4 & 4/4\\
+12 & 2/4 & 2/4 & 1/4 & 4/4\\
+13 & 1/4 & 0/4 & 0/4 & \textbf{10/15}\\
+14 & 1/4 & 1/5 & \textbf{3/5} & 4/4\\
+\bottomrule
+\end{tabular*}
+\caption{Selection for the conditional comparisons. Bold identifies each method's lowest mean capped elapsed proof time across 50 instances at 320 tasks and the same label at 640 tasks. Selection uses unrounded means.}
+\label{tab:seedcheck}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Instance & WARP & MS & PI & CP-SAT\\\midrule
+1 & 3.79 & 0.31 & 4.65 & 2.05\\
+2 & 2.09 & --- & --- & 3.34\\
+3 & 4.11 & --- & 9.35 & 3.91\\
+4 & 1.15 & --- & 3.27 & 9.00\\
+5 & 2.57 & n/a & --- & ---\\
+6 & 3.97 & n/a & n/a & ---\\
+7 & 2.85 & n/a & n/a & 8.67\\
+8 & 4.66 & n/a & n/a & 6.67\\
+9 & --- & n/a & n/a & ---\\
+10 & --- & n/a & n/a & 5.92\\
+11 & 4.44 & n/a & n/a & 2.49\\
+12 & 1.39 & n/a & n/a & ---\\
+13 & --- & n/a & n/a & 6.47\\
+14 & --- & n/a & n/a & 5.73\\
+15 & 3.45 & n/a & n/a & ---\\
+\bottomrule
+\end{tabular*}
+\caption{First attainment in hours at 640 tasks for WARP (11), MS (11), PI (14) and CP-SAT (13). A dash marks an observed miss at 12~h; n/a marks an unobserved evaluation. Only observed misses contribute 12~h to capped means.}
+\label{tab:pairs}
+\end{table}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\multicolumn{5}{@{}l}{\textbf{$6\times20$ agents by tasks \quad $\cdot$ \quad 30 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 0.22\textsuperscript{c} (0.13) & 100.00\textsuperscript{a} (0.00) & 0.27\textsuperscript{ab} (0.08) & 0.66\textsuperscript{bcd} (0.20)\\
+MS & 0.23\textsuperscript{c} (0.12) & 100.00\textsuperscript{a} (0.00) & 0.27\textsuperscript{ab} (0.08) & 0.66\textsuperscript{bcd} (0.17)\\
+PI & 0.31\textsuperscript{d} (0.14) & 100.00\textsuperscript{a} (0.00) & 0.31\textsuperscript{ab} (0.13) & 0.77\textsuperscript{cd} (0.24)\\
+GRB & 0.12\textsuperscript{b} (0.05) & 100.00\textsuperscript{a} (0.00) & 0.15\textsuperscript{a} (0.04) & 0.31\textsuperscript{ab} (0.08)\\
+GRB/H & 0.24\textsuperscript{c} (0.11) & 100.00\textsuperscript{a} (0.00) & 0.44\textsuperscript{b} (0.20) & 0.81\textsuperscript{d} (0.35)\\
+CA-EDF & 0.23\textsuperscript{c} (0.16) & 100.00\textsuperscript{a} (0.00) & 0.12\textsuperscript{a} (0.07) & 0.47\textsuperscript{bc} (0.23)\\
+CP-SAT & 0.09\textsuperscript{a} (0.06) & 100.00\textsuperscript{a} (0.00) & 0.15\textsuperscript{a} (0.11) & 0.23\textsuperscript{a} (0.18)\\
+Neural Diving 33\% & 16.21\textsuperscript{e} (14.86) & 46.40\textsuperscript{b} (2.97) & 10.47\textsuperscript{c} (24.78) & 50.57\textsuperscript{e} (14.28)\\
+Neural Diving 67\% & 28.33\textsuperscript{f} (6.86) & 5.60\textsuperscript{c} (6.84) & 42.82\textsuperscript{d} (43.30) & 68.38\textsuperscript{f} (24.08)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 56.00\textsuperscript{a} (51.22) & 80.52\textsuperscript{a} (28.31) & 1251.69\textsuperscript{a} (317.79) & 140\\
+MS & 53.60\textsuperscript{ab} (43.53) & 82.54\textsuperscript{a} (27.04) & 1269.84\textsuperscript{a} (314.35) & 134\\
+PI & 49.60\textsuperscript{ab} (36.29) & 88.88\textsuperscript{a} (15.16) & 1271.46\textsuperscript{a} (286.89) & 124\\
+CA-EDF & 48.00\textsuperscript{b} (0.00) & 94.60\textsuperscript{a} (0.00) & 1188.71\textsuperscript{a} (337.31) & 24\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{$6\times40$ agents by tasks \quad $\cdot$ \quad 30 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 0.62\textsuperscript{b} (0.51) & 100.00\textsuperscript{a} (0.00) & 0.49\textsuperscript{ab} (0.37) & 1.70\textsuperscript{ab} (0.83)\\
+MS & 0.64\textsuperscript{b} (0.52) & 100.00\textsuperscript{a} (0.00) & 0.50\textsuperscript{ab} (0.37) & 1.71\textsuperscript{ab} (0.83)\\
+PI & 0.86\textsuperscript{c} (0.54) & 100.00\textsuperscript{a} (0.00) & 0.55\textsuperscript{ab} (0.55) & 1.98\textsuperscript{bc} (1.08)\\
+GRB & 0.95\textsuperscript{c} (0.20) & 100.00\textsuperscript{a} (0.00) & 1.40\textsuperscript{b} (0.51) & 2.68\textsuperscript{cd} (0.80)\\
+GRB/H & 1.15\textsuperscript{cd} (0.56) & 100.00\textsuperscript{a} (0.00) & 1.99\textsuperscript{c} (0.84) & 3.75\textsuperscript{e} (1.64)\\
+CA-EDF & 1.22\textsuperscript{d} (0.63) & 100.00\textsuperscript{a} (0.00) & 0.98\textsuperscript{ab} (0.25) & 2.97\textsuperscript{d} (0.91)\\
+CP-SAT & 0.41\textsuperscript{a} (0.05) & 100.00\textsuperscript{a} (0.00) & 0.70\textsuperscript{a} (0.10) & 0.99\textsuperscript{a} (0.11)\\
+Neural Diving 33\% & 19.80\textsuperscript{e} (13.87) & 35.20\textsuperscript{b} (9.01) & 22.79\textsuperscript{d} (38.32) & 59.38\textsuperscript{f} (20.27)\\
+Neural Diving 67\% & 29.07\textsuperscript{f} (5.15) & 3.20\textsuperscript{c} (1.10) & 72.85\textsuperscript{e} (41.77) & 85.68\textsuperscript{g} (22.05)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 44.80\textsuperscript{a} (41.32) & 73.09\textsuperscript{b} (36.64) & 2851.86\textsuperscript{a} (454.45) & 112\\
+MS & 40.00\textsuperscript{a} (37.71) & 74.04\textsuperscript{b} (35.13) & 2860.53\textsuperscript{a} (449.42) & 100\\
+PI & 36.80\textsuperscript{ab} (35.51) & 83.83\textsuperscript{a} (21.24) & 2827.05\textsuperscript{a} (455.62) & 92\\
+CA-EDF & 28.00\textsuperscript{b} (0.00) & 86.30\textsuperscript{b} (0.00) & 3082.71\textsuperscript{a} (276.52) & 14\\
+\bottomrule\end{tabular*}
+\caption{Results for $6\times20$ and $6\times40$ agents by tasks. Entries give means with sample standard deviations in parentheses. Arrows indicate the preferred direction. Capped time to optimum (TTO), normalized primal integral (NPI) and normalized primal--dual integral (NPDI) summarize 250 runs per method. Optimal attainment (OA), completeness and task coverage summarize five seed percentages over 50 instances each. Makespan uses complete starts only, counting CA-EDF once per instance. A dash denotes an unavailable estimate. Within each setting and endpoint, disjoint letters indicate a Tukey-adjusted difference at 0.05. Time letters compare discovery hazards. Shared letters leave a difference unresolved.}\label{tab:scale1}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\multicolumn{5}{@{}l}{\textbf{$12\times80$ agents by tasks \quad $\cdot$ \quad 30 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 7.48\textsuperscript{b} (6.80) & 99.60\textsuperscript{a} (0.89) & 4.74\textsuperscript{a} (5.94) & 19.07\textsuperscript{a} (11.77)\\
+MS & 8.49\textsuperscript{b} (6.61) & 99.20\textsuperscript{a} (1.79) & 6.54\textsuperscript{ab} (7.90) & 22.21\textsuperscript{b} (13.85)\\
+PI & 8.36\textsuperscript{b} (6.57) & 98.80\textsuperscript{a} (1.10) & 5.95\textsuperscript{b} (6.08) & 21.40\textsuperscript{b} (11.73)\\
+GRB & 12.94\textsuperscript{c} (3.85) & 100.00\textsuperscript{ab} (0.00) & 11.57\textsuperscript{c} (3.70) & 24.56\textsuperscript{b} (6.27)\\
+GRB/H & 16.06\textsuperscript{c} (6.43) & 92.80\textsuperscript{b} (2.68) & 28.03\textsuperscript{e} (12.30) & 51.54\textsuperscript{c} (17.92)\\
+CA-EDF & 19.59\textsuperscript{d} (6.90) & 84.40\textsuperscript{c} (1.67) & 18.03\textsuperscript{d} (1.31) & 49.63\textsuperscript{c} (9.19)\\
+CP-SAT & 5.44\textsuperscript{a} (0.37) & 100.00\textsuperscript{ab} (0.00) & 9.44\textsuperscript{c} (0.73) & 12.11\textsuperscript{a} (1.00)\\
+Neural Diving 33\% & 26.76\textsuperscript{e} (7.67) & 15.20\textsuperscript{d} (6.72) & 62.38\textsuperscript{f} (41.57) & 83.03\textsuperscript{d} (18.82)\\
+Neural Diving 67\% & 29.81\textsuperscript{f} (2.14) & 0.80\textsuperscript{e} (1.10) & 93.60\textsuperscript{g} (22.36) & 96.94\textsuperscript{e} (10.71)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 28.80\textsuperscript{a} (29.95) & 71.59\textsuperscript{a} (38.23) & 3051.08\textsuperscript{a} (263.49) & 72\\
+MS & 26.40\textsuperscript{a} (28.68) & 62.78\textsuperscript{b} (48.77) & 3043.80\textsuperscript{a} (249.37) & 66\\
+PI & 16.00\textsuperscript{b} (31.50) & 56.84\textsuperscript{b} (39.28) & 3035.30\textsuperscript{a} (236.12) & 40\\
+CA-EDF & 8.00\textsuperscript{b} (0.00) & 88.05\textsuperscript{a} (0.00) & 3239.75\textsuperscript{a} (136.44) & 4\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{$24\times160$ agents by tasks \quad $\cdot$ \quad 600 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 152.05\textsuperscript{b} (166.74) & 93.60\textsuperscript{ac} (4.34) & 6.17\textsuperscript{a} (10.94) & 19.07\textsuperscript{b} (17.31)\\
+MS & 179.87\textsuperscript{b} (170.36) & 91.60\textsuperscript{c} (6.39) & 9.20\textsuperscript{b} (13.69) & 23.42\textsuperscript{c} (19.70)\\
+PI & 172.97\textsuperscript{b} (159.36) & 92.00\textsuperscript{c} (5.10) & 7.89\textsuperscript{b} (11.82) & 22.15\textsuperscript{c} (16.53)\\
+GRB & 200.85\textsuperscript{b} (57.39) & 100.00\textsuperscript{ab} (0.00) & 10.16\textsuperscript{c} (4.72) & 20.99\textsuperscript{c} (7.51)\\
+GRB/H & 304.42\textsuperscript{c} (164.18) & 80.80\textsuperscript{d} (2.28) & 24.64\textsuperscript{e} (12.50) & 44.89\textsuperscript{d} (18.35)\\
+CA-EDF & 331.66\textsuperscript{c} (152.36) & 88.40\textsuperscript{c} (2.19) & 14.17\textsuperscript{d} (5.34) & 39.67\textsuperscript{d} (12.44)\\
+CP-SAT & 41.17\textsuperscript{a} (38.61) & 99.60\textsuperscript{b} (0.89) & 3.53\textsuperscript{ab} (6.23) & 4.66\textsuperscript{a} (3.27)\\
+Neural Diving 33\% & 580.94\textsuperscript{d} (98.82) & 3.60\textsuperscript{e} (5.37) & 90.96\textsuperscript{f} (27.23) & 95.47\textsuperscript{e} (13.73)\\
+Neural Diving 67\% & 600.00\textsuperscript{d} (0.00) & 0.00\textsuperscript{e} (0.00) & 100.00\textsuperscript{g} (0.00) & 100.00\textsuperscript{e} (0.00)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 9.60\textsuperscript{a} (13.22) & 72.29\textsuperscript{a} (36.55) & 3352.96\textsuperscript{a} (221.64) & 24\\
+MS & 8.40\textsuperscript{a} (13.59) & 62.84\textsuperscript{b} (48.46) & 3256.71\textsuperscript{a} (202.91) & 21\\
+PI & 5.20\textsuperscript{ab} (11.63) & 51.54\textsuperscript{b} (41.50) & 3270.23\textsuperscript{a} (226.19) & 13\\
+CA-EDF & 0.00\textsuperscript{b} (0.00) & 91.53\textsuperscript{a} (0.00) & --- & 0\\
+\bottomrule\end{tabular*}
+\caption{Results for $12\times80$ and $24\times160$ agents by tasks. Entries give means with sample standard deviations in parentheses. Arrows indicate the preferred direction. Capped time to optimum (TTO), normalized primal integral (NPI) and normalized primal--dual integral (NPDI) summarize 250 runs per method. Optimal attainment (OA), completeness and task coverage summarize five seed percentages over 50 instances each. Makespan uses complete starts only, counting CA-EDF once per instance. A dash denotes an unavailable estimate. Within each setting and endpoint, disjoint letters indicate a Tukey-adjusted difference at 0.05. Time letters compare discovery hazards. Shared letters leave a difference unresolved.}\label{tab:scale2}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\multicolumn{5}{@{}l}{\textbf{$48\times160$ agents by tasks \quad $\cdot$ \quad 600 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 138.98\textsuperscript{a} (193.01) & 90.40\textsuperscript{b} (2.61) & 8.20\textsuperscript{a} (20.78) & 22.15\textsuperscript{a} (21.69)\\
+MS & 206.12\textsuperscript{b} (218.71) & 84.80\textsuperscript{b} (11.45) & 13.95\textsuperscript{b} (26.78) & 30.22\textsuperscript{bc} (27.01)\\
+PI & 211.06\textsuperscript{b} (200.24) & 84.40\textsuperscript{b} (13.81) & 13.13\textsuperscript{c} (22.78) & 31.68\textsuperscript{de} (23.25)\\
+GRB & 302.02\textsuperscript{b} (112.99) & 98.00\textsuperscript{a} (1.41) & 11.86\textsuperscript{d} (2.54) & 26.48\textsuperscript{ce} (4.76)\\
+GRB/H & 423.90\textsuperscript{c} (164.58) & 57.20\textsuperscript{c} (2.28) & 56.13\textsuperscript{g} (35.99) & 70.22\textsuperscript{f} (27.09)\\
+CA-EDF & 504.30\textsuperscript{c} (127.93) & 54.40\textsuperscript{c} (3.58) & 28.32\textsuperscript{f} (14.33) & 65.34\textsuperscript{f} (10.93)\\
+CP-SAT & 257.11\textsuperscript{b} (71.84) & 99.60\textsuperscript{a} (0.89) & 17.38\textsuperscript{e} (2.93) & 21.77\textsuperscript{abd} (2.69)\\
+Neural Diving 33\% & 598.14\textsuperscript{d} (29.48) & 0.40\textsuperscript{d} (0.89) & 98.97\textsuperscript{h} (9.33) & 99.48\textsuperscript{g} (4.75)\\
+Neural Diving 67\% & 600.00\textsuperscript{d} (0.00) & 0.00\textsuperscript{d} (0.00) & 100.00\textsuperscript{h} (0.00) & 100.00\textsuperscript{g} (0.00)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 17.60\textsuperscript{a} (25.74) & 78.91\textsuperscript{a} (28.44) & 1699.95\textsuperscript{a} (141.68) & 44\\
+MS & 15.60\textsuperscript{a} (26.59) & 66.65\textsuperscript{b} (45.57) & 1716.31\textsuperscript{a} (147.80) & 39\\
+PI & 12.00\textsuperscript{a} (26.83) & 56.17\textsuperscript{b} (41.20) & 1717.57\textsuperscript{ab} (140.34) & 30\\
+CA-EDF & 2.00\textsuperscript{b} (0.00) & 96.40\textsuperscript{a} (0.00) & 1849.00\textsuperscript{b} (--) & 1\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{$48\times320$ agents by tasks \quad $\cdot$ \quad 3,600 s budget}}\\
+Method & TTO (s) $\downarrow$ & OA (\%) $\uparrow$ & NPI (\%) $\downarrow$ & NPDI (\%) $\downarrow$\\
+\midrule
+WARP & 1779.95\textsuperscript{a} (1559.95) & 65.20\textsuperscript{a} (11.88) & 21.15\textsuperscript{a} (34.97) & 42.35\textsuperscript{a} (31.35)\\
+MS & 2176.09\textsuperscript{b} (1558.10) & 51.20\textsuperscript{b} (27.99) & 34.73\textsuperscript{b} (43.34) & 53.29\textsuperscript{b} (35.77)\\
+PI & 2134.99\textsuperscript{ab} (1446.50) & 65.20\textsuperscript{a} (9.23) & 27.35\textsuperscript{b} (33.93) & 52.98\textsuperscript{b} (31.80)\\
+GRB & 3177.17\textsuperscript{c} (647.60) & 50.40\textsuperscript{b} (5.90) & 47.76\textsuperscript{cd} (33.14) & 70.17\textsuperscript{c} (26.76)\\
+GRB/H & 3508.43\textsuperscript{e} (260.00) & 14.40\textsuperscript{d} (2.61) & 91.88\textsuperscript{e} (19.93) & 97.46\textsuperscript{e} (7.22)\\
+CA-EDF & 3136.09\textsuperscript{d} (753.79) & 28.00\textsuperscript{c} (0.00) & 35.59\textsuperscript{c} (19.77) & 74.05\textsuperscript{d} (11.58)\\
+CP-SAT & 2814.14\textsuperscript{cd} (1153.67) & 35.60\textsuperscript{c} (10.04) & 63.72\textsuperscript{d} (42.49) & 39.86\textsuperscript{ab} (20.49)\\
+Neural Diving 33\% & 3587.94\textsuperscript{f} (190.66) & 0.40\textsuperscript{e} (0.89) & 99.28\textsuperscript{e} (8.00) & 99.65\textsuperscript{e} (3.92)\\
+Neural Diving 67\% & 3600.00\textsuperscript{f} (0.00) & 0.00\textsuperscript{de} (0.00) & 100.00\textsuperscript{e} (0.00) & 100.00\textsuperscript{e} (0.00)\\
+\midrule
+Before search & Complete (\%) & Tasks retained (\%) & Makespan & Complete starts\\
+WARP & 3.20\textsuperscript{a} (5.02) & 71.41\textsuperscript{a} (37.83) & 3538.62\textsuperscript{a} (185.98) & 8\\
+MS & 2.80\textsuperscript{a} (5.22) & 62.68\textsuperscript{b} (49.04) & 3496.86\textsuperscript{a} (217.80) & 7\\
+PI & 3.20\textsuperscript{a} (7.16) & 40.85\textsuperscript{c} (37.57) & 3548.12\textsuperscript{a} (220.20) & 8\\
+CA-EDF & 0.00\textsuperscript{a} (0.00) & 92.94\textsuperscript{a} (0.00) & --- & 0\\
+\bottomrule\end{tabular*}
+\caption{Results for $48\times160$ and $48\times320$ agents by tasks. Entries give means with sample standard deviations in parentheses. Arrows indicate the preferred direction. Capped time to optimum (TTO), normalized primal integral (NPI) and normalized primal--dual integral (NPDI) summarize 250 runs per method. Optimal attainment (OA), completeness and task coverage summarize five seed percentages over 50 instances each. Makespan uses complete starts only, counting CA-EDF once per instance. A dash denotes an unavailable estimate. Within each setting and endpoint, disjoint letters indicate a Tukey-adjusted difference at 0.05. Time letters compare discovery hazards. Shared letters leave a difference unresolved.}\label{tab:scale3}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Effect & Comparison & Estimate & Simultaneous 95\% interval & Adjusted $p$\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{$48\times160$ agents by tasks}}\\
+Hazard ratio & WARP vs. MS & $1.552$ & $[1.146,\, 2.102]$ & $0.0002358$\\
+Hazard ratio & WARP vs. PI & $1.611$ & $[1.187,\, 2.188]$ & $4.641\times10^{-5}$\\
+Hazard ratio & WARP vs. CP-SAT & $1.889$ & $[1.263,\, 2.827]$ & $3.424\times10^{-5}$\\
+\midrule
+Odds ratio & WARP vs. MS & $2.079$ & $[0.751,\, 5.750]$ & $0.3855$\\
+Odds ratio & WARP vs. PI & $2.176$ & $[0.789,\, 6.003]$ & $0.2972$\\
+Odds ratio & WARP vs. CP-SAT & $0.036$ & $[0.00241,\, 0.547]$ & $0.00471$\\
+\midrule
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. MS & $-0.330$ & $[-0.512,\, -0.147]$ & $7.909\times10^{-7}$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. PI & $-0.585$ & $[-0.768,\, -0.402]$ & $7.960\times10^{-14}$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. CP-SAT & $-1.503$ & $[-1.993,\, -1.013]$ & $7.516\times10^{-14}$\\
+\midrule
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. MS & $-0.256$ & $[-0.360,\, -0.151]$ & $1.168\times10^{-12}$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. PI & $-0.392$ & $[-0.496,\, -0.287]$ & $<10^{-12}$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. CP-SAT & $-0.259$ & $[-0.542,\, 0.023]$ & $0.1002$\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{$48\times320$ agents by tasks}}\\
+Hazard ratio & WARP vs. MS & $1.583$ & $[1.094,\, 2.292]$ & $0.003703$\\
+Hazard ratio & WARP vs. PI & $1.399$ & $[0.986,\, 1.986]$ & $0.07227$\\
+Hazard ratio & WARP vs. CP-SAT & $3.669$ & $[2.229,\, 6.039]$ & $1.342\times10^{-13}$\\
+\midrule
+Odds ratio & WARP vs. MS & $2.051$ & $[1.088,\, 3.868]$ & $0.01315$\\
+Odds ratio & WARP vs. PI & $1.000$ & $[0.524,\, 1.908]$ & $1$\\
+Odds ratio & WARP vs. CP-SAT & $4.340$ & $[2.277,\, 8.273]$ & $6.068\times10^{-11}$\\
+\midrule
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. MS & $-0.413$ & $[-0.596,\, -0.230]$ & $8.449\times10^{-11}$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. PI & $-0.531$ & $[-0.714,\, -0.348]$ & $5.962\times10^{-14}$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. CP-SAT & $-1.700$ & $[-2.190,\, -1.210]$ & $8.193\times10^{-14}$\\
+\midrule
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. MS & $-0.215$ & $[-0.320,\, -0.111]$ & $5.764\times10^{-9}$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. PI & $-0.297$ & $[-0.402,\, -0.193]$ & $6.717\times10^{-14}$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. CP-SAT & $-0.066$ & $[-0.348,\, 0.216]$ & $0.9984$\\
+\bottomrule\end{tabular*}
+\caption{Selected WARP comparisons at 48 agents. All five seed labels contribute at each setting. A hazard ratio above one favors WARP for discovery, and an odds ratio above one favors WARP for deadline attainment. Negative integral differences favor WARP. Intervals and probabilities use the Tukey adjustment for all 36 method pairs within a setting and endpoint. Probabilities rounded to zero by the software appear as $p<10^{-12}$.}\label{tab:contrasts}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Effect & Comparison & Estimate & Pointwise 95\% interval & Adjusted $p$\\
+\midrule
+Hazard ratio & WARP vs. MS & $2.323$ & $[0.830,\, 6.501]$ & $0.4935$\\
+Hazard ratio & WARP vs. PI & $2.249$ & $[0.929,\, 5.442]$ & $0.3751$\\
+Hazard ratio & WARP vs. CP-SAT & $0.681$ & $[0.359,\, 1.293]$ & $0.7663$\\
+\midrule
+Odds ratio & WARP vs. MS & $3.394$ & $[0.816,\, 14.117]$ & $0.4463$\\
+Odds ratio & WARP vs. PI & $1.552$ & $[0.394,\, 6.108]$ & $0.9704$\\
+Odds ratio & WARP vs. CP-SAT & $0.141$ & $[0.035,\, 0.559]$ & $0.0427$\\
+\midrule
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. MS & $-0.454$ & $[-0.825,\, -0.083]$ & $0.1161$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. PI & $-0.410$ & $[-0.782,\, -0.038]$ & $0.1955$\\
+$\Delta\log(1+\mathrm{NPI})$ & WARP vs. CP-SAT & $0.022$ & $[-0.307,\, 0.351]$ & $0.9999$\\
+\midrule
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. MS & $-0.213$ & $[-0.427,\, 0.000765]$ & $0.2894$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. PI & $-0.368$ & $[-0.582,\, -0.154]$ & $0.006662$\\
+$\Delta\log(1+\mathrm{NPDI})$ & WARP vs. CP-SAT & $0.501$ & $[0.313,\, 0.689]$ & $1.702\times10^{-6}$\\
+\bottomrule\end{tabular*}
+\caption{Conditional contrasts at 96 agents and 640 tasks. We compare WARP (11) with MS (11), PI (14) and CP-SAT (13) using the original mixed models fitted to 13,672 observations. Each prediction conditions on the selected seed and averages over that pair's observed instances. GRB (12) is also included in the adjustment family. Ratios use WARP as the numerator. Differences subtract the comparator from WARP. Intervals are pointwise 95\% intervals; probabilities use the Tukey adjustment for all ten method pairs per endpoint. The models borrow information across labels. These are conditional estimates, even when two observed attainment counts coincide.}\label{tab:conditional}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\multicolumn{5}{@{}l}{\textbf{All five seeds per method $\cdot$ 20--31 runs on 4--15 instances}}\\
+Method & TTO (s) & OA (\%) & NPI (\%) & NPDI (\%)\\
+\midrule
+WARP ($n=31$) & 26402.28\textsuperscript{ab} (18056.15) & 39.67\textsuperscript{b} (21.71) & 49.60\textsuperscript{a} (46.70) & 60.19\textsuperscript{b} (38.68)\\
+MS ($n=21$) & 34619.58\textsuperscript{b} (16865.81) & 24.00\textsuperscript{bcd} (17.82) & 66.58\textsuperscript{a} (41.71) & 78.42\textsuperscript{b} (36.06)\\
+PI ($n=21$) & 31258.49\textsuperscript{ab} (17051.79) & 37.00\textsuperscript{bc} (24.39) & 54.91\textsuperscript{a} (45.19) & 68.37\textsuperscript{b} (36.32)\\
+CP-SAT ($n=31$) & 22687.60\textsuperscript{a} (12265.34) & 93.33\textsuperscript{a} (14.91) & 27.89\textsuperscript{a} (25.91) & 27.59\textsuperscript{a} (14.45)\\
+GRB ($n=28$) & 43200.00\textsuperscript{b} (0.00) & 0.00\textsuperscript{d} (0.00) & 97.65\textsuperscript{b} (12.43) & 98.63\textsuperscript{c} (7.27)\\
+GRB/H ($n=20$) & 43200.00\textsuperscript{ab} (0.00) & 0.00\textsuperscript{cd} (0.00) & 100.00\textsuperscript{b} (0.00) & 100.00\textsuperscript{c} (0.00)\\
+CA-EDF ($n=20$) & 43200.00\textsuperscript{ab} (0.00) & 0.00\textsuperscript{cd} (0.00) & 100.00\textsuperscript{b} (0.00) & 100.00\textsuperscript{c} (0.00)\\
+\bottomrule\end{tabular*}
+\par\medskip
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+\multicolumn{7}{@{}l}{\textbf{Seeds selected at 320 tasks $\cdot$ 4--15 runs per method}}\\
+Method & Seed & 320 proof (s) & 640 TTO (h) & Hits & NPI (\%) & NPDI (\%)\\
+\midrule
+WARP & 11 & 1,805.18 & 5.50 (4.19) & 11/15 & 33.68 (41.62) & 48.01 (33.69)\\
+MS & 11 & 2,018.48 & 9.08 (5.85) & 1/4 & 75.34 (49.32) & 77.13 (45.74)\\
+PI & 14 & 1,853.13 & 8.25 (4.10) & 3/5 & 21.88 (15.59) & 56.61 (23.13)\\
+CP-SAT & 13 & 2,442.18 & 7.62 (3.75) & 10/15 & 35.37 (34.58) & 30.28 (17.31)\\
+GRB & 12 & 3,183.14 & 12.00 (0.00) & 0/12 & 100.00 (0.00) & 100.00 (0.00)\\
+GRB/H & 10 & 3,496.95 & 12.00 (0.00) & 0/4 & 100.00 (0.00) & 100.00 (0.00)\\
+CA-EDF & 11 & 3,266.34 & 12.00 (0.00) & 0/4 & 100.00 (0.00) & 100.00 (0.00)\\
+\bottomrule\end{tabular*}
+\caption{Two summaries for 96 agents and 640 tasks under a 12~h cap. The upper panel uses all five seed labels. Means and sample standard deviations summarize the observed run counts ($n$) for capped TTO and both integrals, and five seed percentages with actual denominators for OA. WARP and CP-SAT cover 15 instances, MS and PI five, GRB 12, and GRB/H and CA-EDF four. Disjoint letters compare full-model estimates within each column at adjusted $p<0.05$. The lower panel gives the main findings and analysis for 640 tasks using each method's best seed at 320 tasks. The selection column reports mean capped elapsed proof time at 320 tasks in seconds. The remaining entries describe the selected seed on its observed 640-task instances, with capped TTO in hours. Hits give attained targets over evaluated instances. Parentheses give sample standard deviations. Only the upper panel uses all five labels for each method.}\label{tab:transfer}\end{table*}
+
+\begin{table*}[p]\centering\small\renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}\toprule
+ & \multicolumn{4}{c}{\textbf{WARP (11)}} & \multicolumn{4}{c}{\textbf{MS (11)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Hour & TTO & NPI & NPDI & Hits & TTO & NPI & NPDI & Hits\\
+\midrule
+1 & 1.00 (0.00) & 100.00 (0.00) & 100.00 (0.00) & 0 & 0.83 (0.35) & 79.06 (41.89) & 90.79 (18.43) & 1\\
+2 & 1.90 (0.26) & 70.53 (32.80) & 92.10 (9.61) & 2 & 1.58 (0.85) & 77.03 (45.94) & 87.79 (24.42) & 1\\
+3 & 2.67 (0.62) & 60.87 (38.15) & 84.94 (15.61) & 5 & 2.33 (1.35) & 76.35 (47.30) & 83.53 (32.95) & 1\\
+4 & 3.28 (1.02) & 50.49 (37.63) & 78.94 (20.52) & 8 & 3.08 (1.85) & 76.01 (47.97) & 81.39 (37.21) & 1\\
+5 & 3.63 (1.33) & 43.49 (36.77) & 72.96 (23.46) & 11 & 3.83 (2.35) & 75.81 (48.38) & 80.12 (39.77) & 1\\
+6 & 3.90 (1.66) & 40.68 (38.02) & 67.11 (25.60) & 11 & 4.58 (2.85) & 75.68 (48.65) & 79.26 (41.47) & 1\\
+7 & 4.16 (2.05) & 38.68 (38.99) & 62.13 (27.41) & 11 & 5.33 (3.35) & 75.58 (48.84) & 78.65 (42.69) & 1\\
+8 & 4.43 (2.45) & 37.18 (39.75) & 58.09 (29.03) & 11 & 6.08 (3.85) & 75.51 (48.99) & 78.20 (43.61) & 1\\
+9 & 4.70 (2.87) & 36.01 (40.36) & 54.95 (30.48) & 11 & 6.83 (4.35) & 75.45 (49.10) & 77.84 (44.32) & 1\\
+10 & 4.96 (3.31) & 35.08 (40.86) & 52.28 (31.71) & 11 & 7.58 (4.85) & 75.41 (49.19) & 77.56 (44.88) & 1\\
+11 & 5.23 (3.74) & 34.31 (41.27) & 49.95 (32.76) & 11 & 8.33 (5.35) & 75.37 (49.26) & 77.33 (45.35) & 1\\
+12 & 5.50 (4.19) & 33.68 (41.62) & 48.01 (33.69) & 11 & 9.08 (5.85) & 75.34 (49.32) & 77.13 (45.74) & 1\\
+\midrule
+ & \multicolumn{4}{c}{\textbf{PI (14)}} & \multicolumn{4}{c}{\textbf{CP-SAT (13)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Hour & TTO & NPI & NPDI & Hits & TTO & NPI & NPDI & Hits\\
+\midrule
+1 & 1.00 (0.00) & 100.00 (0.00) & 100.00 (0.00) & 0 & 1.00 (0.00) & 100.00 (0.00) & 98.65 (1.88) & 0\\
+2 & 2.00 (0.00) & 77.52 (30.78) & 96.18 (5.29) & 0 & 2.00 (0.00) & 93.33 (17.59) & 78.04 (4.86) & 0\\
+3 & 3.00 (0.00) & 71.87 (38.52) & 90.45 (13.10) & 0 & 2.90 (0.27) & 79.71 (29.82) & 65.54 (9.20) & 2\\
+4 & 3.85 (0.33) & 68.98 (42.48) & 87.55 (17.06) & 1 & 3.72 (0.62) & 69.47 (34.31) & 56.95 (12.63) & 4\\
+5 & 4.58 (0.75) & 57.10 (41.19) & 84.65 (19.38) & 2 & 4.45 (1.02) & 66.34 (37.55) & 51.28 (15.05) & 4\\
+6 & 5.18 (1.22) & 54.29 (43.06) & 80.33 (22.23) & 2 & 5.16 (1.44) & 57.61 (37.14) & 47.16 (16.56) & 6\\
+7 & 5.78 (1.73) & 42.18 (35.88) & 75.33 (23.71) & 2 & 5.71 (1.81) & 48.34 (34.30) & 43.06 (16.89) & 8\\
+8 & 6.38 (2.27) & 39.42 (36.51) & 70.75 (24.61) & 2 & 6.17 (2.20) & 45.66 (35.42) & 39.49 (16.96) & 8\\
+9 & 6.98 (2.80) & 37.28 (37.11) & 67.19 (25.68) & 2 & 6.62 (2.61) & 40.41 (33.01) & 36.71 (17.23) & 10\\
+10 & 7.45 (3.24) & 26.23 (18.70) & 63.59 (25.53) & 3 & 6.95 (2.96) & 38.40 (33.59) & 34.14 (17.15) & 10\\
+11 & 7.85 (3.65) & 23.86 (17.01) & 60.06 (24.56) & 3 & 7.28 (3.34) & 36.75 (34.11) & 32.04 (17.19) & 10\\
+12 & 8.25 (4.10) & 21.88 (15.59) & 56.61 (23.13) & 3 & 7.62 (3.75) & 35.37 (34.58) & 30.28 (17.31) & 10\\
+\bottomrule\end{tabular*}
+\caption{Hourly outcomes on the observed 640-task instances for the selected seeds. Each cutoff uses the same runs within each method: WARP 15, MS four, PI five and CP-SAT 15. Entries give the mean (sample standard deviation) for TTO capped at that hour and for NPI and NPDI computed over the elapsed interval. TTO is in hours and the integrals are percentages. Hits count instances reaching the reference by each cutoff. No hypothesis tests are performed at the hourly cutoffs.}\label{tab:hourly}\end{table*}

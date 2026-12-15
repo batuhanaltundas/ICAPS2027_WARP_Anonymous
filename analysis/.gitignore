@@ -1,0 +1,9 @@
+/.venv/
+/statistical_analysis/.r-library/
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+/output/
+__pycache__/
+*.pyc

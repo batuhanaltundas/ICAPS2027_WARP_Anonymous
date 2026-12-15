@@ -1,0 +1,12 @@
+Environment,Model Name,Configuration,Rows,Mean Overhead Time,Median Overhead Time,P95 Overhead Time,Max Overhead Time
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,CP-SAT,600,250,0.0,0.0,0.0,0.0
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,Gurobi,600,250,0.0,0.0,0.0,0.0
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,Gurobi_Empty_w_Heuristics,600,250,0.0,0.0,0.0,0.0
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,Gurobi_Empty_wo_Heuristics,600,250,0.0,0.0,0.0,0.0
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,Improved EDF,600,250,1.400772766427137,1.3916043754434213,1.4904593750834465,1.5289146250579506
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,hgt_edge_resnet_v3,ms,250,1.4007012290796266,1.3910881669726223,1.4907304579392076,1.5327080432325602
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,hgt_edge_resnet_v3,primal_accept,250,1.400877086895518,1.3910106250550598,1.4914475409314036,1.5275404178537428
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,hgt_edge_resnet_v3,ws,250,1.401047197105363,1.3920670414809138,1.4906041261274368,1.5281609168741852
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,neural_diving,c33_greedy,250,1.3980260213743896,1.3892631260678172,1.4863900002092123,1.5206086679827422
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,neural_diving,c50_greedy,250,1.3979722754005344,1.3891859165159985,1.486324958037585,1.5204776681493968
+problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first,neural_diving,c67_greedy,250,1.3982500472273678,1.3892199171241373,1.486513793002814,1.520852335030213

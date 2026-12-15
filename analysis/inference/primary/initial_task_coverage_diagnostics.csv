@@ -1,0 +1,2 @@
+"Converged","PositiveHessian","Dispersion","MaxGradient","Family","Link","Optimizer","Warnings","Rows","ZeroCoverage","FullCoverage","Valid"
+TRUE,TRUE,1.46898067175987,0.000568841126545871,"beta-binomial","logit","nlminb","",6093,174,1289,TRUE

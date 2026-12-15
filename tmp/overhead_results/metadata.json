@@ -1,0 +1,28 @@
+{
+  "version": "schedule-replay-v2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.17 (main, Oct  1 2026, 20:09:52) [Clang 20.1.8 ]",
+  "executable": ".venv/bin/python",
+  "arguments": {
+    "input": null,
+    "output_dir": "tmp/overhead_results",
+    "workers": 3,
+    "configurations": "ws,ms,primal,primal_accept,primal_feasible",
+    "include_legacy": false,
+    "include_640": false,
+    "direct_observation": false,
+    "limit": null,
+    "seeds": null,
+    "problems": null
+  },
+  "workers": 3,
+  "sources": [
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r48_t320_s15_f35_tw15_w25_no_capacity_schedule_first.csv",
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r48_t160_s15_f35_tw15_w25_no_capacity_schedule_first.csv",
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r24_t160_s15_f35_tw15_w25_no_capacity_schedule_first.csv",
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r12_t80_s15_f35_tw15_w25_no_capacity_schedule_first.csv",
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r6_t40_s15_f35_tw15_w25_no_capacity_schedule_first.csv",
+    "/workspace/project/evaluation_results/warmstart_eval_problem_set_r6_t20_s15_f35_tw15_w25_no_capacity_schedule_first.csv"
+  ],
+  "execution": "Independent CSV worker processes; concurrent wall-clock measurements"
+}

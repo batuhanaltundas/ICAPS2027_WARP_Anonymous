@@ -1,0 +1,2 @@
+"Converged","PositiveHessian","Valid","Rows","Optimizer","MaxGradient","Warnings","DroppedFixedEffects","RandomEffectSD"
+TRUE,TRUE,TRUE,1117,"BFGS (restarted from nlminb)",5.13099143630912e-05,"Model convergence problem; singular convergence (7). See vignette('troubleshooting'), help('diagnose')","","Problem 307.436 | Seed 0.235536 | ProblemSeed 0.00012341 | TrainingRun 100.648"

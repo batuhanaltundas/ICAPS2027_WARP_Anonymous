@@ -1,0 +1,24 @@
+.venv
+runs/
+**__pycache__**
+wandb
+output
+!checkpoints
+checkpoints/*
+!checkpoints/wandb_access_codes
+data/expert_milp/
+temp/results/
+schedule_data/
+test/schedule_data
+results/eval_tl
+results/opt_time
+res/
+data/
+solver_params/
+logs/
+new_data/
+grbnodes**
+# Local files exceeding 25,000,000 bytes
+wandb/**
+runs/**
+__pycache__/

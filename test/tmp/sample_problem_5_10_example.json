@@ -1,0 +1,429 @@
+{
+    "num_agents": 5,
+    "num_tasks": 10,
+    "num_obstacles": 6,
+    "max_speed": 10,
+    "max_deadline": 2414.213562373095,
+    "map": {
+        "width": 100,
+        "height": 100
+    },
+    "tasks": [
+        {
+            "id": 0,
+            "x": 45,
+            "y": 61,
+            "start_time": 171,
+            "end_time": 1458
+        },
+        {
+            "id": 1,
+            "x": 7,
+            "y": 76,
+            "start_time": 114,
+            "end_time": 1740
+        },
+        {
+            "id": 2,
+            "x": 84,
+            "y": 46,
+            "start_time": 730,
+            "end_time": 1971
+        },
+        {
+            "id": 3,
+            "x": 6,
+            "y": 58,
+            "start_time": 1108,
+            "end_time": 2399
+        },
+        {
+            "id": 4,
+            "x": 37,
+            "y": 6,
+            "start_time": 679,
+            "end_time": 1966
+        },
+        {
+            "id": 5,
+            "x": 45,
+            "y": 57,
+            "start_time": 370,
+            "end_time": 2209
+        },
+        {
+            "id": 6,
+            "x": 71,
+            "y": 96,
+            "start_time": 61,
+            "end_time": 1960
+        },
+        {
+            "id": 7,
+            "x": 26,
+            "y": 20,
+            "start_time": 484,
+            "end_time": 1755
+        },
+        {
+            "id": 8,
+            "x": 17,
+            "y": 23,
+            "start_time": 516,
+            "end_time": 2075
+        },
+        {
+            "id": 9,
+            "x": 96,
+            "y": 96,
+            "start_time": 171,
+            "end_time": 1837
+        }
+    ],
+    "agents": [
+        {
+            "id": 0,
+            "x": 96,
+            "y": 69,
+            "speed": 2
+        },
+        {
+            "id": 1,
+            "x": 5,
+            "y": 23,
+            "speed": 6
+        },
+        {
+            "id": 2,
+            "x": 16,
+            "y": 21,
+            "speed": 8
+        },
+        {
+            "id": 3,
+            "x": 23,
+            "y": 35,
+            "speed": 8
+        },
+        {
+            "id": 4,
+            "x": 80,
+            "y": 7,
+            "speed": 8
+        }
+    ],
+    "durations": [
+        {
+            "agent": 0,
+            "task": 0,
+            "duration": 87
+        },
+        {
+            "agent": 0,
+            "task": 1,
+            "duration": 56
+        },
+        {
+            "agent": 0,
+            "task": 2,
+            "duration": 49
+        },
+        {
+            "agent": 0,
+            "task": 3,
+            "duration": 42
+        },
+        {
+            "agent": 0,
+            "task": 4,
+            "duration": 95
+        },
+        {
+            "agent": 0,
+            "task": 5,
+            "duration": 35
+        },
+        {
+            "agent": 0,
+            "task": 6,
+            "duration": 50
+        },
+        {
+            "agent": 0,
+            "task": 7,
+            "duration": 27
+        },
+        {
+            "agent": 0,
+            "task": 8,
+            "duration": 61
+        },
+        {
+            "agent": 0,
+            "task": 9,
+            "duration": 48
+        },
+        {
+            "agent": 1,
+            "task": 0,
+            "duration": 10
+        },
+        {
+            "agent": 1,
+            "task": 1,
+            "duration": 95
+        },
+        {
+            "agent": 1,
+            "task": 2,
+            "duration": 21
+        },
+        {
+            "agent": 1,
+            "task": 3,
+            "duration": 23
+        },
+        {
+            "agent": 1,
+            "task": 4,
+            "duration": 54
+        },
+        {
+            "agent": 1,
+            "task": 5,
+            "duration": 76
+        },
+        {
+            "agent": 1,
+            "task": 6,
+            "duration": 96
+        },
+        {
+            "agent": 1,
+            "task": 7,
+            "duration": 54
+        },
+        {
+            "agent": 1,
+            "task": 8,
+            "duration": 18
+        },
+        {
+            "agent": 1,
+            "task": 9,
+            "duration": 49
+        },
+        {
+            "agent": 2,
+            "task": 0,
+            "duration": 97
+        },
+        {
+            "agent": 2,
+            "task": 1,
+            "duration": 36
+        },
+        {
+            "agent": 2,
+            "task": 2,
+            "duration": 11
+        },
+        {
+            "agent": 2,
+            "task": 3,
+            "duration": 81
+        },
+        {
+            "agent": 2,
+            "task": 4,
+            "duration": 55
+        },
+        {
+            "agent": 2,
+            "task": 5,
+            "duration": 47
+        },
+        {
+            "agent": 2,
+            "task": 6,
+            "duration": 66
+        },
+        {
+            "agent": 2,
+            "task": 7,
+            "duration": 98
+        },
+        {
+            "agent": 2,
+            "task": 8,
+            "duration": 68
+        },
+        {
+            "agent": 2,
+            "task": 9,
+            "duration": 47
+        },
+        {
+            "agent": 3,
+            "task": 0,
+            "duration": 29
+        },
+        {
+            "agent": 3,
+            "task": 1,
+            "duration": 91
+        },
+        {
+            "agent": 3,
+            "task": 2,
+            "duration": 35
+        },
+        {
+            "agent": 3,
+            "task": 3,
+            "duration": 27
+        },
+        {
+            "agent": 3,
+            "task": 4,
+            "duration": 86
+        },
+        {
+            "agent": 3,
+            "task": 5,
+            "duration": 47
+        },
+        {
+            "agent": 3,
+            "task": 6,
+            "duration": 84
+        },
+        {
+            "agent": 3,
+            "task": 7,
+            "duration": 65
+        },
+        {
+            "agent": 3,
+            "task": 8,
+            "duration": 77
+        },
+        {
+            "agent": 3,
+            "task": 9,
+            "duration": 43
+        },
+        {
+            "agent": 4,
+            "task": 0,
+            "duration": 17
+        },
+        {
+            "agent": 4,
+            "task": 1,
+            "duration": 29
+        },
+        {
+            "agent": 4,
+            "task": 2,
+            "duration": 49
+        },
+        {
+            "agent": 4,
+            "task": 3,
+            "duration": 28
+        },
+        {
+            "agent": 4,
+            "task": 4,
+            "duration": 84
+        },
+        {
+            "agent": 4,
+            "task": 5,
+            "duration": 32
+        },
+        {
+            "agent": 4,
+            "task": 6,
+            "duration": 80
+        },
+        {
+            "agent": 4,
+            "task": 7,
+            "duration": 68
+        },
+        {
+            "agent": 4,
+            "task": 8,
+            "duration": 96
+        },
+        {
+            "agent": 4,
+            "task": 9,
+            "duration": 10
+        }
+    ],
+    "wait_time": {
+        "4": [
+            {
+                "prerequisite": 1,
+                "wait_time": 80
+            }
+        ],
+        "7": [
+            {
+                "prerequisite": 9,
+                "wait_time": 85
+            },
+            {
+                "prerequisite": 8,
+                "wait_time": 92
+            }
+        ],
+        "5": [
+            {
+                "prerequisite": 4,
+                "wait_time": 72
+            }
+        ],
+        "0": [
+            {
+                "prerequisite": 4,
+                "wait_time": 33
+            }
+        ]
+    },
+    "obstacles": [
+        {
+            "x": 52,
+            "y": 36,
+            "radius": 17
+        },
+        {
+            "x": 67,
+            "y": 46,
+            "radius": 14
+        },
+        {
+            "x": 36,
+            "y": 60,
+            "radius": 8
+        },
+        {
+            "x": 41,
+            "y": 23,
+            "radius": 10
+        },
+        {
+            "x": 64,
+            "y": 66,
+            "radius": 13
+        },
+        {
+            "x": 60,
+            "y": 39,
+            "radius": 16
+        }
+    ]
+}

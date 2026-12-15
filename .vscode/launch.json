@@ -1,0 +1,171 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        
+
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Python Debugger: Attach",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+              "host": "localhost",
+              "port": 5678
+            }
+        },
+        // {
+        //     "name": "Attach",
+        //     "type": "python",
+        //     "request": "attach",
+        //     "port": 5679,
+        //     "host": "localhost",
+        //     "pathMappings": [
+        //         {
+        //             "localRoot": "${workspaceFolder}",
+        //             "remoteRoot": "${workspaceFolder}"
+        //         }
+        //     ],
+        // },
+
+        //   {
+        //     "name": "Python Debugger: Wandb",
+        //     "type": "debugpy",
+        //     "request": "launch",
+        //     "program": "${file}",
+        //     "console": "integratedTerminal",
+        //     "args": [" --no_track"]
+        // }
+
+        // python training/pg_simultaneous.py --env_location new_data/problem_set_r6_t20_s15_f35_tw100_w25_capacity_loose_gurobi --end_problem 200 --env_id "paper warm-start problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard hgt_edge_v2 simultaneous reward-greedy-final1 gamma 1_10" --num_heads 1 --num_layers 4 --no-partition_learning --graph_mode hgt_edge_v2 --seed 11 --adaptive_temperature --gamma 1.10
+        {
+            "name": "Python Debugger: Wandb",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "args": [
+                "--env_location", "new_data/problem_set_r6_t20_s15_f35_tw100_w25_capacity_loose_gurobi", 
+                "--end_problem", "200",
+                "--env_id", "paper_warm-start_problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard_hgt_edge_simultaneous_reward-greedy-final1_gamma_1_10",
+                "--num_heads", "1",
+                "--num_layers", "4",
+                "--no-partition_learning",
+                "--graph_mode", "hgt_edge",
+                "--seed", "10",
+                "--adaptive_temperature",
+                "--gamma", "1.10"
+            ]
+        },
+
+        // source .venv/bin/activate
+        // export PYTHONHASHSEED=0
+        // python training/pg_simultaneous.py \
+        //     --env_location new_data/problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard \
+        //     --end_problem 20 \
+        //     --env_id "paper warm-start problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard ms+tr+wt+cp" \
+        //     --num_heads 1 --num_layers 4 \
+        //     --no-partition_learning --graph_mode \
+        //     hgt_edge_resnet --seed 10 \
+        //     --adaptive_temperature \
+        //     --gamma 1.1 \
+        //     --makespan_weight 1.0 \
+        //     --tardiness_weight 1.0 \
+        //     --waiting_time_weight 1.0 \
+        //     --capacity_violation_weight 1.0 \
+        //     --solver_time_weight 0.0 \
+        //     --track 
+
+        {
+            "name": "Python Debugger: Warmstart",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/training/pg_simultaneous.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONHASHSEED": "0"
+            },
+            "args": [
+                "--env_location", "new_data/problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard",
+                "--end_problem", "20",
+                "--env_id", "paper warm-start problem_set_r5_t25_s0_f25_w25_euc_2000_uni_hard ms+tr+wt+cp",
+                "--num_heads", "1",
+                "--num_layers", "4",
+                "--no-partition_learning",
+                "--graph_mode", "hgt_edge_resnet",
+                "--seed", "10",
+                "--adaptive_temperature",
+                "--gamma", "1.1",
+                "--makespan_weight", "1.0",
+                "--tardiness_weight", "1.0",
+                "--waiting_time_weight", "1.0",
+                "--capacity_violation_weight", "1.0",
+                "--solver_time_weight", "0.0",
+            ]
+        },
+
+        // python training/pg_simultaneous.py --env_location new_data/problem_set_r6_t20_s15_f35_tw15_w25_no_capacity_gurobi --end_problem 200 --env_id "paper warm-start problem_set_r6_t20_s15_f35_tw15_w25_no_capacity_gurobi primal" --num_heads 1 --num_layers 4 --no-partition_learning --graph_mode hgt_edge_resnet --adaptive_temperature --gamma 1.0 --makespan_weight 0.0 --tardiness_weight 0.0 --waiting_time_weight 0.0 --capacity_violation_weight 0.0 --solver_time_weight 0.0 --warmstart_solution_weight 0.0 --primal_reward_weight 1.0 --num_iterations 2000 --batch_size 32 --seed 10
+        {
+            "name": "Python Debugger: Warmstart Primal Reward",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/training/pg_simultaneous.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONHASHSEED": "0"
+            },
+            "args": [
+                "--env_location", "new_data/problem_set_r6_t20_s15_f35_tw15_w25_no_capacity_gurobi",
+                "--end_problem", "200",
+                "--env_id", "paper warm-start problem_set_r6_t20_s15_f35_tw15_w25_no_capacity_gurobi_primal",
+                "--num_heads", "1",
+                "--num_layers", "4",
+                "--no-partition_learning",
+                "--graph_mode", "hgt_edge_resnet",
+                "--adaptive_temperature",
+                "--gamma", "1.0",
+                "--makespan_weight", "0.0",
+                "--tardiness_weight", "0.0",
+                "--waiting_time_weight", "0.0",
+                "--capacity_violation_weight", "0.0",
+                "--solver_time_weight", "0.0",
+                "--warmstart_solution_weight", "0.0",
+                "--primal_reward_weight", "1.0",
+                "--num_iterations", "2000",
+                "--batch_size", "32",
+                "--seed", "10",
+                "--time_limit", "1.0"
+            ]
+        },
+        // # python evaluation/evaluate_warmstart.py --index 0
+
+        {
+            "name": "Python Debugger: Evaluate Warmstart",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/evaluation/evaluate_warmstart.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONHASHSEED": "0"
+            },
+            "args": [
+                "--index", "401"
+            ]
+        }
+    ]
+}
